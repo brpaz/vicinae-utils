@@ -26,7 +26,7 @@ jobs:
           registry-url: https://npm.pkg.github.com
           scope: '@brpaz'
       - run: pnpm install --frozen-lockfile
-      - run: pnpm version --no-git-tag-version "${TAG#v}"
+      - run: npm version --no-git-tag-version --allow-same-version "${TAG#v}"
       - run: pnpm build
       - run: pnpm publish --no-git-checks
 
