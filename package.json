@@ -32,9 +32,6 @@
     "dev": "tsdown --watch",
     "typecheck": "tsc --noEmit",
     "format": "prettier --write \"src/**/*.ts\"",
-    "docs:dev": "vitepress dev docs",
-    "docs:build": "vitepress build docs",
-    "docs:preview": "vitepress preview docs",
     "test": "vitest run",
     "test:watch": "vitest run --watch",
     "test:ui": "vitest ui"
@@ -55,14 +52,12 @@
   },
   "license": "MIT",
   "devDependencies": {
-    "@commitlint/config-conventional": "^20.0.0",
     "@eslint/js": "^9.39.1",
     "@tsconfig/node24": "^24.0.1",
     "@types/node": "^24.10.0",
     "@vitest/coverage-v8": "^4.0.8",
     "@vitest/ui": "^4.0.8",
     "acorn": "^8.15.0",
-    "commitlint": "^20.1.0",
     "esbuild": "^0.25.12",
     "eslint": "^9.39.1",
     "eslint-config-prettier": "^10.1.8",
@@ -70,7 +65,6 @@
     "tsdown": "^0.16.1",
     "typescript": "^5.4.5",
     "typescript-eslint": "^8.46.3",
-    "vitepress": "2.0.0-alpha.12",
     "vitest": "^4.0.8"
   },
   "module": "./dist/index.mjs",
