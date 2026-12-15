@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=https://brpaz.github.io/draftsman/schema/config.schema.json
+template: |
+  {{range .Packages}}{{range .Sections}}## {{.Name}}
+  {{range .Entries}}- {{if .Breaking}}**💥 BREAKING:** {{end}}{{.Description}}{{if .PR}} ({{if .PR.Link}}[#{{.PR.Number}}]({{.PR.Link}}){{else}}#{{.PR.Number}}{{end}}){{end}} by {{if .AuthorRef}}[@{{.AuthorRef.Login}}]({{.AuthorRef.ProfileURL}}){{else}}{{.Author}}{{end}} ({{if .CommitURL}}[{{.ShortSHA}}]({{.CommitURL}}){{else}}{{.ShortSHA}}{{end}})
+  {{end}}
+  {{end}}{{if .CompareURL}}**Full Changelog**: {{.CompareURL}}
+  {{end}}{{end}}
+
+categories:
+  - type: fix
+    scope: security
+    section: 🔐 Security updates
+  - type: feat
+    section: 🚀 Features
+  - type: fix
+    section: 🐛 Bug Fixes
+  - type: docs
+    section: 📄 Documentation
+  - type: chore
+    scope: deps
+    section: 🧩 Dependency Updates
+  - type: chore
+    section: ⚠️ Maintenance
+  - type: refactor
+    section: ⚠️ Maintenance
+  - type: ci
+    section: ⚠️ Maintenance
+  - type: test
+    section: ⚠️ Maintenance
