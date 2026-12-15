@@ -37,6 +37,14 @@ describe('runCommand', () => {
     expect((error as CommandFailedError).exitCode).toBe(3)
   })
 
+  it('falls back to stdout for the message when stderr is empty', async () => {
+    const error = await runCommand('sh', ['-c', 'echo reason; exit 1']).catch(
+      (e: unknown) => e
+    )
+    expect((error as CommandFailedError).stdout).toBe('reason')
+    expect((error as Error).message).toContain('reason')
+  })
+
   it('rejects when the timeout elapses', async () => {
     await expect(
       runCommand('sleep', ['5'], { timeout: 50 })

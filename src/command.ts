@@ -29,10 +29,13 @@ export class CommandFailedError extends Error {
     readonly command: string,
     readonly args: string[],
     readonly stderr: string,
-    readonly exitCode: number | string | undefined
+    readonly stdout: string,
+    readonly exitCode: number | string | undefined,
+    cause?: unknown
   ) {
+    const reason = stderr || stdout
     super(
-      `${[command, ...args].join(' ')} failed${stderr ? `: ${stderr}` : ''}`
+      `${[command, ...args].join(' ')} failed${reason ? `: ${reason}` : ''}`
     )
     this.name = 'CommandFailedError'
   }
@@ -54,12 +57,20 @@ export async function runCommand(
     const { stdout } = await execFileAsync(command, args, execOptions)
     return stdout.trim()
   } catch (error) {
-    const { code, stderr, message } = error as NodeJS.ErrnoException & {
+    const { code, stderr, stdout } = error as NodeJS.ErrnoException & {
       stderr?: string
+      stdout?: string
     }
     if (code === 'ENOENT') {
       throw new CommandNotFoundError(command, installHint)
     }
-    throw new CommandFailedError(command, args, stderr?.trim() || message, code)
+    throw new CommandFailedError(
+      command,
+      args,
+      stderr?.trim() || '',
+      stdout?.trim() || '',
+      code,
+      error
+    )
   }
 }
