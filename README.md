@@ -65,6 +65,22 @@ const bookmarks = createJsonStore<Bookmark[]>(LocalStorage, 'bookmarks', [])
 await bookmarks.update((items) => [newBookmark, ...items])
 ```
 
+### UI components
+
+Components live in the `@brpaz/vicinae-utils/ui` entry point, which needs `@vicinae/api` and `react` in the consuming extension.
+
+`ErrorEmptyView` is the empty state for a list that failed to load: a warning icon, a title, the error text, and an optional Retry action (Ctrl+R). Children are added to the action panel before Retry.
+
+```tsx
+import { ErrorEmptyView } from '@brpaz/vicinae-utils/ui'
+
+<List>
+  <ErrorEmptyView title="Could not read zones" description={error} onRetry={refresh}>
+    <Action.OpenInBrowser title="Open Documentation" url={docsUrl} />
+  </ErrorEmptyView>
+</List>
+```
+
 ## 📃 License
 
 Distributed under the MIT License. See [LICENSE](LICENSE) file for details.

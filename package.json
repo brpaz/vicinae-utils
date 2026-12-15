@@ -22,16 +22,26 @@
         "default": "./dist/index.cjs"
       }
     },
+    "./ui": {
+      "import": {
+        "types": "./dist/ui.d.mts",
+        "default": "./dist/ui.mjs"
+      },
+      "require": {
+        "types": "./dist/ui.d.cts",
+        "default": "./dist/ui.cjs"
+      }
+    },
     "./package.json": "./package.json"
   },
   "scripts": {
-    "lint": "eslint \"src/**/*.ts\"",
-    "lint:fix": "eslint \"src/**/*.ts\" --fix",
-    "format:check": "prettier --check \"src/**/*.ts\"",
+    "lint": "eslint \"src/**/*.{ts,tsx}\"",
+    "lint:fix": "eslint \"src/**/*.{ts,tsx}\" --fix",
+    "format:check": "prettier --check \"src/**/*.{ts,tsx}\"",
     "build": "tsdown",
     "dev": "tsdown --watch",
     "typecheck": "tsc --noEmit",
-    "format": "prettier --write \"src/**/*.ts\"",
+    "format": "prettier --write \"src/**/*.{ts,tsx}\"",
     "test": "vitest run",
     "test:watch": "vitest run --watch",
     "test:ui": "vitest ui"
@@ -55,6 +65,8 @@
     "@eslint/js": "^10.0.1",
     "@tsconfig/node24": "^24.0.6",
     "@types/node": "^24.10.0",
+    "@types/react": "^19.3.3",
+    "@vicinae/api": "0.31.0",
     "@vitest/coverage-v8": "^5.1.2",
     "@vitest/ui": "^5.1.2",
     "acorn": "^8.19.2",
@@ -62,6 +74,7 @@
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
     "prettier": "^3.10.2",
+    "react": "^19.3.1",
     "tsdown": "^0.23.10",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.75.0",
@@ -72,5 +85,24 @@
   "publishConfig": {
     "registry": "https://npm.pkg.github.com",
     "access": "public"
+  },
+  "peerDependencies": {
+    "@vicinae/api": "^0.31.0",
+    "react": "^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@vicinae/api": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    }
+  },
+  "typesVersions": {
+    "*": {
+      "ui": [
+        "./dist/ui.d.cts"
+      ]
+    }
   }
 }
