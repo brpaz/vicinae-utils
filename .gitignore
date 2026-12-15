@@ -134,6 +134,7 @@ dist
 
 # Test reports
 reports
+.vitest
 
 # Env files
 .env
