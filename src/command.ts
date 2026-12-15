@@ -35,7 +35,8 @@ export class CommandFailedError extends Error {
   ) {
     const reason = stderr || stdout
     super(
-      `${[command, ...args].join(' ')} failed${reason ? `: ${reason}` : ''}`
+      `${[command, ...args].join(' ')} failed${reason ? `: ${reason}` : ''}`,
+      { cause }
     )
     this.name = 'CommandFailedError'
   }
