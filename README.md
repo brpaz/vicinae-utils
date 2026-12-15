@@ -34,6 +34,37 @@ await openInTerminal({ terminal, cwd: '/home/me/project', command: ['nvim'] })
 
 `ghostty`, `alacritty`, `kitty`, `foot`, `gnome-terminal` and `ptyxis` get their native working-directory and exec flags, so without a `command` they still run their own default (for example a session launcher). Any other terminal gets the command appended and the directory applied through `sh`.
 
+### Running commands
+
+`runCommand(command, args, options)` runs a program without a shell and resolves with its trimmed stdout. It rejects with `CommandNotFoundError` when the program is not on `PATH` (with an optional `installHint`) and with `CommandFailedError` (`stderr`, `exitCode`) otherwise.
+
+```ts
+import { CommandNotFoundError, runCommand } from '@brpaz/vicinae-utils'
+
+try {
+  const state = await runCommand('firewall-cmd', ['--state'], {
+    installHint: 'sudo dnf install firewalld',
+  })
+} catch (error) {
+  if (error instanceof CommandNotFoundError) {
+    // show error.message
+  }
+}
+```
+
+### Storage
+
+`createJsonStore(storage, key, fallback)` keeps a typed JSON value in Vicinae's `LocalStorage`. Missing, non-string or corrupt data yields the fallback.
+
+```ts
+import { LocalStorage } from '@vicinae/api'
+import { createJsonStore } from '@brpaz/vicinae-utils'
+
+const bookmarks = createJsonStore<Bookmark[]>(LocalStorage, 'bookmarks', [])
+
+await bookmarks.update((items) => [newBookmark, ...items])
+```
+
 ## 📃 License
 
 Distributed under the MIT License. See [LICENSE](LICENSE) file for details.
