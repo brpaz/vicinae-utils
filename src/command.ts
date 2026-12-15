@@ -1,4 +1,5 @@
 import { execFile } from 'node:child_process'
+import { promisify } from 'node:util'
 
 export interface RunCommandOptions {
   cwd?: string
@@ -37,35 +38,28 @@ export class CommandFailedError extends Error {
   }
 }
 
+const execFileAsync = promisify(execFile)
+
 /**
  * Runs `command` without a shell and resolves with its trimmed stdout.
  * Rejects with {@link CommandNotFoundError} or {@link CommandFailedError}.
  */
-export function runCommand(
+export async function runCommand(
   command: string,
   args: string[] = [],
   options: RunCommandOptions = {}
 ): Promise<string> {
   const { installHint, ...execOptions } = options
-  return new Promise((resolve, reject) => {
-    execFile(command, args, execOptions, (error, stdout, stderr) => {
-      if (!error) {
-        resolve(stdout.trim())
-        return
-      }
-      if ((error as NodeJS.ErrnoException).code === 'ENOENT') {
-        reject(new CommandNotFoundError(command, installHint))
-        return
-      }
-      const { code } = error as NodeJS.ErrnoException
-      reject(
-        new CommandFailedError(
-          command,
-          args,
-          stderr.trim() || error.message,
-          code
-        )
-      )
-    })
-  })
+  try {
+    const { stdout } = await execFileAsync(command, args, execOptions)
+    return stdout.trim()
+  } catch (error) {
+    const { code, stderr, message } = error as NodeJS.ErrnoException & {
+      stderr?: string
+    }
+    if (code === 'ENOENT') {
+      throw new CommandNotFoundError(command, installHint)
+    }
+    throw new CommandFailedError(command, args, stderr?.trim() || message, code)
+  }
 }

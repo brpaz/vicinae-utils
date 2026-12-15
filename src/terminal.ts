@@ -1,4 +1,5 @@
 import { spawn } from 'node:child_process'
+import { once } from 'node:events'
 import path from 'node:path'
 
 /** Resolves the terminal through the XDG default (`xdg-terminals.list`). */
@@ -108,14 +109,12 @@ export function buildTerminalInvocation(
 }
 
 /** Opens a detached terminal window; resolves once the process has spawned. */
-export function openInTerminal(options: TerminalOptions = {}): Promise<void> {
+export async function openInTerminal(
+  options: TerminalOptions = {}
+): Promise<void> {
   const { file, args, cwd } = buildTerminalInvocation(options)
-  return new Promise((resolve, reject) => {
-    const child = spawn(file, args, { cwd, detached: true, stdio: 'ignore' })
-    child.once('error', reject)
-    child.once('spawn', () => {
-      child.unref()
-      resolve()
-    })
-  })
+  const child = spawn(file, args, { cwd, detached: true, stdio: 'ignore' })
+  // Rejects if the process fails to start (for example, the terminal is not installed).
+  await once(child, 'spawn')
+  child.unref()
 }
